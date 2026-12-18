@@ -1,0 +1,44 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+    NUM1      DW 4520H
+    NUM2      DW 1210H
+    ADD_IMM   DW ?
+    ADD_REG   DW ?
+    ADD_DIR   DW ?
+    SUB_DIR   DW ?
+    SUB_IND   DW ?
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+
+    MOV AX, 2000H
+    ADD AX, 0500H
+    MOV ADD_IMM, AX
+
+    MOV AX, NUM1
+    MOV BX, NUM2
+    ADD AX, BX
+    MOV ADD_REG, AX
+
+    MOV AX, NUM1
+    ADD AX, NUM2
+    MOV ADD_DIR, AX
+
+    MOV AX, NUM1
+    SUB AX, NUM2
+    MOV SUB_DIR, AX
+
+    LEA SI, NUM1
+    LEA DI, NUM2
+    MOV AX, [SI]
+    SUB AX, [DI]
+    MOV SUB_IND, AX
+
+    MOV AH, 4CH
+    INT 21H
+MAIN ENDP
+END MAIN

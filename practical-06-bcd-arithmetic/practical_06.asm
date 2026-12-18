@@ -1,0 +1,50 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+    BCD1      DB 48H
+    BCD2      DB 27H
+    BCD_SUM   DB ?
+    BCD_CARRY DB 00H
+    BCD_DIFF  DB ?
+
+    UBCD1     DB 08H
+    UBCD2     DB 07H
+    BCD_MUL   DW ?
+
+    UBCD_DIVD DW 0405H
+    UBCD_DIVS DB 09H
+    BCD_QUOT  DB ?
+    BCD_REM   DB ?
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+
+    MOV AL, BCD1
+    ADD AL, BCD2
+    DAA
+    MOV BCD_SUM, AL
+    ADC BCD_CARRY, 00H
+
+    MOV AL, BCD1
+    SUB AL, BCD2
+    DAS
+    MOV BCD_DIFF, AL
+
+    MOV AL, UBCD1
+    MUL UBCD2
+    AAM
+    MOV BCD_MUL, AX
+
+    MOV AX, UBCD_DIVD
+    AAD
+    DIV UBCD_DIVS
+    MOV BCD_QUOT, AL
+    MOV BCD_REM, AH
+
+    MOV AH, 4CH
+    INT 21H
+MAIN ENDP
+END MAIN

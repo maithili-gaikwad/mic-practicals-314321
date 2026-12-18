@@ -1,0 +1,37 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+    SRC_STR  DB 'MICROPROCESSOR'
+    LEN      DW 000EH
+    COPY_STR DB 14 DUP('$'), '$'
+    REV_STR  DB 14 DUP('$'), '$'
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+    MOV ES, AX
+
+    LEA SI, SRC_STR
+    LEA DI, COPY_STR
+    MOV CX, LEN
+    CLD
+    REP MOVSB
+
+    LEA SI, SRC_STR
+    ADD SI, LEN
+    DEC SI
+    LEA DI, REV_STR
+    MOV CX, LEN
+REV_LOOP:
+    MOV AL, [SI]
+    MOV [DI], AL
+    DEC SI
+    INC DI
+    LOOP REV_LOOP
+
+    MOV AH, 4CH
+    INT 21H
+MAIN ENDP
+END MAIN
